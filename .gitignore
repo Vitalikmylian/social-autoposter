@@ -1,0 +1,12 @@
+.env
+.env.*
+!/.env.example
+/data/*.db
+/data/*.db-*
+/logs/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/

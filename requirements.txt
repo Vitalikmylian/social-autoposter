@@ -1,0 +1,6 @@
+feedparser==6.0.14
+openai==2.54.0
+python-dotenv==1.2.4
+requests==2.34.2
+urllib3==2.8.0
+pytest==9.2.0
