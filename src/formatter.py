@@ -54,11 +54,19 @@ def _field(data: dict, key: str, limit: int) -> str:
 
 
 def _mock_content(article: Article) -> dict:
-    sentences = re.split(r"(?<=[.!?])\s+", article.body or article.title, maxsplit=4)
+    cleaned_body = re.sub(
+        r"(?:Article URL|Comments URL|Points|# Comments):.*$",
+        "",
+        article.body or "",
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    cleaned_body = re.sub(r"https?://\S+", "", cleaned_body).strip()
+    source_text = cleaned_body or article.title
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", source_text, maxsplit=4) if s.strip()]
     return {
         "headline": article.title,
         "summary": sentences[0],
-        "takeaways": sentences[1:4] or [article.title],
+        "takeaways": sentences[1:4] or [sentences[0]],
         "hook": article.title,
     }
 
